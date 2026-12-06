@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00173B">
+<meta name="robots" content="noindex">
+<title>Liga Pitangueiras · Baixar o app</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  @font-face { font-family: Barlow; src: url(fonts/Barlow-SemiBold.ttf); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Barlow; src: url(fonts/Barlow-Bold.ttf); font-weight: 700 900; font-display: swap; }
+  @font-face { font-family: BarlowSC; src: url(fonts/BarlowSemiCondensed-ExtraBold.ttf); font-weight: 800; font-display: swap; }
+  :root {
+    /* Mesmas cores do app */
+    --glass: rgba(10, 26, 63, .65); --glass-border: rgba(255, 255, 255, .25);
+    --accent: #059669; --accent-light: #34D399; --accent-dark: #047857;
+    --gold: #F5B819; --gold-light: #FFE27A; --text2: rgba(255, 255, 255, .88);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #00173B; }
+  body {
+    min-height: 100vh; overflow-x: hidden; color: #fff;
+    font-family: Barlow, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Fundo do app: estádio à noite (fixo, atrás de tudo) */
+  /* Fundo: a imagem inteira, ajustada pela altura da tela. No computador
+     (tela larga) as laterais são preenchidas com a mesma imagem desfocada. */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #00173B; }
+  .bg .fill { position: absolute; inset: -60px; background: url(background.jpg) center / cover no-repeat;
+    filter: blur(30px) brightness(.65); }
+  .bg .img { position: absolute; inset: 0; background: url(background.jpg) center top / auto 100% no-repeat; }
+  @media (min-aspect-ratio: 9/16) {
+    .bg .img { -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 30vh), #000 calc(50% - 26vh), #000 calc(50% + 26vh), transparent calc(50% + 30vh));
+      mask-image: linear-gradient(to right, transparent calc(50% - 30vh), #000 calc(50% - 26vh), #000 calc(50% + 26vh), transparent calc(50% + 30vh)); }
+  }
+
+  main {
+    max-width: 480px; margin: 0 auto;
+    padding: max(22px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+
+  /* Logo do app sem fundo, direto sobre o estádio. */
+  .logo { display: block; width: min(76%, 320px); margin: 2vh auto 18px; filter: drop-shadow(0 12px 28px rgba(0,0,0,.55)); }
+
+  /* Vidro: o mesmo da faixa "Olá, Eduardo!" do app */
+  .glass {
+    background: var(--glass); border: 1px solid var(--glass-border); border-radius: 22px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px rgba(0,0,0,.30);
+  }
+  .card { padding: 22px 20px; }
+  .card + .card { margin-top: 14px; }
+  h1, h2 { font-family: BarlowSC, Barlow, sans-serif; font-weight: 800; letter-spacing: .2px; }
+  h1 { font-size: 1.7rem; text-align: center; }
+  .sub { text-align: center; color: var(--text2); margin-top: 4px; font-size: 1rem; }
+  .row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .row h2 { font-size: 1.35rem; }
+  .row small { display: block; color: var(--text2); font-size: .9rem; }
+  .os { flex: 0 0 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+        background: linear-gradient(#5BC236, #2E8B1E 55%, #1B5E12); border: 1px solid rgba(255,255,255,.35); }
+  .os svg { width: 26px; height: 26px; fill: #fff; }
+  .chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 4px; }
+  .chip { font-size: .85rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+          background: rgba(52, 211, 153, .18); color: var(--accent-light); border: 1px solid rgba(52, 211, 153, .45); }
+  .chip.gold { background: rgba(245, 184, 25, .16); color: var(--gold-light); border-color: rgba(245, 184, 25, .5); }
+
+  /* Botão de vidro espelhado esmeralda (igual aos botões do app) */
+  .btn {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 54px; padding: 14px 18px; border-radius: 16px; text-decoration: none;
+    font: 700 1.1rem Barlow, system-ui, sans-serif; color: #fff;
+    background: linear-gradient(rgba(5,150,105,.55), rgba(4,120,87,.75));
+    border: 1.3px solid var(--accent-light);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(52, 211, 153, .30);
+    transition: transform .12s ease;
+  }
+  .btn::before { /* reflexo nítido na metade de cima */
+    content: ""; position: absolute; inset: 0 0 50% 0;
+    background: linear-gradient(rgba(255,255,255,.30), rgba(255,255,255,.08));
+  }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 22px; height: 22px; position: relative; }
+  .btn span { position: relative; }
+  .btn.off { pointer-events: none; opacity: .55; border-color: var(--glass-border);
+             background: rgba(255,255,255,.10); box-shadow: none; }
+  .note { font-size: .85rem; color: var(--text2); text-align: center; margin-top: 10px; line-height: 1.35; }
+
+  h3 { font: 800 1.15rem BarlowSC, Barlow, sans-serif; margin: 22px 4px 10px; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  ol { list-style: none; padding: 0; display: grid; gap: 10px; counter-reset: step; }
+  ol li {
+    counter-increment: step; display: flex; gap: 12px; align-items: flex-start;
+    padding: 13px 14px; font-size: .97rem; line-height: 1.35; border-radius: 16px;
+  }
+  ol li::before {
+    content: counter(step); flex: 0 0 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; color: #fff;
+    background: linear-gradient(#5BC236, #2E8B1E 55%, #1B5E12); border: 1px solid rgba(255,255,255,.35);
+  }
+  b { color: var(--gold-light); font-weight: 700; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin: 22px 0 0; border-radius: 16px; }
+  .tabs button { font: 700 1rem Barlow, sans-serif; color: rgba(255,255,255,.8); background: none; border: 0;
+                 padding: 10px; border-radius: 12px; cursor: pointer; }
+  .tabs button.on { color: #fff; background: linear-gradient(#5BC236, #2E8B1E 55%, #1B5E12);
+                    border: 1px solid rgba(255,255,255,.35); box-shadow: 0 4px 14px rgba(91,194,54,.35); }
+  .steps[hidden] { display: none; }
+  footer { text-align: center; font-size: .85rem; color: var(--text2); margin-top: 22px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="fill"></div><div class="img"></div></div>
+  <main>
+    <img class="logo" src="logo.png" alt="Liga Pitangueiras">
+
+    <section class="glass card">
+      <h1>Baixe o app da Liga</h1>
+      <p class="sub">Torneios de futebol X1 da turma das Pitangueiras</p>
+      <div class="chips">
+        <span class="chip" id="version">Versão …</span>
+        <span class="chip gold" id="date">Atualizado</span>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <div class="row">
+        <div class="os"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></div>
+        <div><h2>Android</h2><small id="size">Celular e tablet</small></div>
+      </div>
+      <a class="btn" id="android" href="liga-pitangueiras.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        <span>Baixar para Android</span>
+      </a>
+      <p class="note">Depois de instalado, o próprio app avisa e instala as novas versões.</p>
+    </section>
+
+
+
+    <div class="steps" id="steps-a">
+      <h3>Como instalar no Android</h3>
+      <ol>
+        <li class="glass"><span>Toque em <b>Baixar para Android</b> e espere o download terminar.</span></li>
+        <li class="glass"><span>Abra o arquivo <b>liga-pitangueiras.apk</b> (na notificação ou em Downloads).</span></li>
+        <li class="glass"><span>Se o celular pedir, permita <b>Instalar apps desconhecidos</b> para o navegador.</span></li>
+        <li class="glass"><span>Toque em <b>Instalar</b> e entre com o <b>usuário e a senha</b> que o administrador cadastrou.</span></li>
+        <li class="glass"><span>Nas próximas versões o app mostra o aviso <b>Nova versão disponível</b>: toque em <b>Instalar agora</b>.</span></li>
+      </ol>
+    </div>
+
+
+    <footer>Liga Pitangueiras</footer>
+  </main>
+
+<script>
+
+  fetch('version.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(v => {
+      if (!v) return;
+      const version = String(v.version).split('+')[0]; // só a versão, sem build
+      document.getElementById('version').textContent = 'Versão ' + version;
+      document.getElementById('date').textContent = 'Atualizado em ' + v.date;
+      document.getElementById('size').textContent = 'Celular e tablet · ' + v.size_mb + ' MB';
+      document.getElementById('android').setAttribute('download', 'liga-pitangueiras-' + version + '.apk');
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
